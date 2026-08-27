@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Requests - Admin BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar navbar-admin">
+        <div class="logo">
+            BBMS System Admin
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="blood-requests.html" class="active">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="admin-management.html">Admin Management</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner-admin">
+            <div>
+                <h1>System Blood Requests</h1>
+                <p>Monitor and review all hospital blood requests submitted across the BBMS network.</p>
+            </div>
+            <div class="banner-badge-admin">
+                System Blood Requests
+            </div>
+        </section>
+
+        <!-- Filter Controls Bar -->
+        <section class="admin-filter-bar">
+            <div style="display: flex; gap: 15px; flex-wrap: wrap; align-items: center;">
+                <div>
+                    <label for="filterBloodGroup" style="font-size: 12px; font-weight: 600; color: #475569;">Blood Group:</label>
+                    <select id="filterBloodGroup" class="form-select-sm" style="padding: 6px 12px; border-radius: 6px; outline: none; font-size: 13px;">
+                        <option value="">All Groups</option>
+                        <option value="A+">A+</option>
+                        <option value="A-">A-</option>
+                        <option value="B+">B+</option>
+                        <option value="B-">B-</option>
+                        <option value="AB+">AB+</option>
+                        <option value="AB-">AB-</option>
+                        <option value="O+">O+</option>
+                        <option value="O-">O-</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filterUrgency" style="font-size: 12px; font-weight: 600; color: #475569;">Urgency:</label>
+                    <select id="filterUrgency" class="form-select-sm" style="padding: 6px 12px; border-radius: 6px; outline: none; font-size: 13px;">
+                        <option value="">All Urgencies</option>
+                        <option value="NORMAL">NORMAL</option>
+                        <option value="URGENT">URGENT</option>
+                        <option value="EMERGENCY">EMERGENCY</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="filterStatus" style="font-size: 12px; font-weight: 600; color: #475569;">Status:</label>
+                    <select id="filterStatus" class="form-select-sm" style="padding: 6px 12px; border-radius: 6px; outline: none; font-size: 13px;">
+                        <option value="">All Statuses</option>
+                        <option value="PENDING">PENDING</option>
+                        <option value="APPROVED">APPROVED</option>
+                        <option value="REJECTED">REJECTED</option>
+                        <option value="COMPLETED">COMPLETED</option>
+                    </select>
+                </div>
+            </div>
+
+            <div>
+                <span id="totalRequestsBadge" class="badge-admin badge-scheduled">Loading...</span>
+            </div>
+        </section>
+
+        <!-- Blood Requests Table Card -->
+        <section class="activity-card">
+            <div class="activity-card-header">
+                <h3>Blood Requests History</h3>
+            </div>
+
+            <div id="loadingContainer">
+                <div class="empty-state">Loading blood requests...</div>
+            </div>
+
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <div id="requestsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Hospital</th>
+                            <th>Blood Group</th>
+                            <th>Quantity</th>
+                            <th>Urgency</th>
+                            <th>Status</th>
+                            <th>Requested Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestsTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No blood requests match your selected filters.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>System Administration Portal</p>
+    </footer>
+
+    <!-- Admin Blood Requests JavaScript -->
+    <script src="../js/admin-blood-requests.js"></script>
+
+</body>
+
+</html>

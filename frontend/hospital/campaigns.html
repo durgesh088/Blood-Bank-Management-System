@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaign Management - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="campaigns.html" class="active">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Campaign Management</h1>
+                <p>Organize community blood collection drives and track donor participation.</p>
+            </div>
+            <div class="banner-badge">
+                Community Campaigns
+            </div>
+        </section>
+
+        <!-- CREATE NEW CAMPAIGN FORM CARD (POST /api/campaigns) -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>📢 Organize New Blood Donation Campaign</h3>
+            </div>
+
+            <form id="createCampaignForm" style="margin-top: 10px;">
+                <div class="form-row">
+                    <!-- Campaign Name -->
+                    <div class="form-group-custom">
+                        <label for="campaign_name">Campaign Name / Title *</label>
+                        <input type="text" id="campaign_name" name="campaign_name" placeholder="e.g. Summer Voluntary Blood Drive 2026" required>
+                    </div>
+
+                    <!-- Campaign Date -->
+                    <div class="form-group-custom">
+                        <label for="campaign_date">Campaign Date *</label>
+                        <input type="date" id="campaign_date" name="campaign_date" required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group-custom">
+                        <label for="location">Event Location *</label>
+                        <input type="text" id="location" name="location" placeholder="e.g. Calicut City Center Auditorium" required>
+                    </div>
+                </div>
+
+                <!-- Description -->
+                <div class="form-group-custom">
+                    <label for="description">Event Description (Optional)</label>
+                    <textarea id="description" name="description" rows="3" placeholder="Provide details about campaign schedule, eligible blood groups, or special instructions..."></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Create Campaign</button>
+
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- CAMPAIGN DETAILS VIEW CARD (GET /api/campaigns/:id) -->
+        <section id="detailsCard" class="activity-card" style="display: none; margin-bottom: 35px; border-left: 5px solid #1565c0;">
+            <div class="activity-card-header">
+                <h3>🔍 Campaign Details Overview</h3>
+                <button onclick="document.getElementById('detailsCard').style.display='none'" class="btn-filter" style="font-size: 12px;">Close</button>
+            </div>
+            <div id="detailsContent">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- CAMPAIGN PARTICIPANTS VIEW CARD (GET /api/campaigns/:id/participants) -->
+        <section id="participantsCard" class="activity-card" style="display: none; margin-bottom: 35px; border-left: 5px solid #2e7d32;">
+            <div class="activity-card-header">
+                <h3>👥 Registered Campaign Participants</h3>
+                <button onclick="document.getElementById('participantsCard').style.display='none'" class="btn-filter" style="font-size: 12px;">Close</button>
+            </div>
+            <div id="participantsContent">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- CAMPAIGNS LIST CARD (GET /api/campaigns) -->
+        <section class="activity-card" id="campaignsListCard">
+            <div class="activity-card-header">
+                <h3>Community Campaigns</h3>
+                <span id="totalCampaignsBadge" class="badge badge-normal">0 Total Campaigns</span>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingContainer">
+                <div class="empty-state">Loading campaigns...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <!-- Data Table -->
+            <div id="campaignsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Campaign ID</th>
+                            <th>Campaign Title</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Registered Donors</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="campaignsTableBody">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No campaigns found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Hospital Management Portal</p>
+    </footer>
+
+    <!-- Hospital Campaigns JavaScript -->
+    <script src="../js/hospital-campaigns.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Dashboard - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <h1>Welcome, <span id="hospitalNameBanner">Hospital</span></h1>
+                <p>Manage your blood requests, inventory status, and hospital profile.</p>
+            </div>
+            <div class="banner-badge">
+                Hospital Portal
+            </div>
+        </section>
+
+        <!-- Summary Stat Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🏥</div>
+                <div class="stat-info">
+                    <p>Total Blood Requests</p>
+                    <h3 id="totalRequestsStat">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <p>Pending Requests</p>
+                    <h3 id="pendingRequestsStat">0</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🩸</div>
+                <div class="stat-info">
+                    <p>Inventory Units</p>
+                    <h3 id="totalUnitsStat">0 Units</h3>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">🛡️</div>
+                <div class="stat-info">
+                    <p>Account Role</p>
+                    <h3>HOSPITAL</h3>
+                </div>
+            </div>
+        </section>
+
+        <!-- Hospital Profile Summary Card -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>🏥 Hospital Registration Details</h3>
+                <a href="profile.html">View Full Profile →</a>
+            </div>
+
+            <div id="profileSummaryContainer" class="profile-details-grid">
+                <div class="empty-state">Loading hospital profile summary...</div>
+            </div>
+        </section>
+
+        <!-- Activity Grid: Blood Requests & Inventory -->
+        <section class="activity-grid">
+
+            <!-- Blood Requests Card -->
+            <div class="activity-card">
+                <div class="activity-card-header">
+                    <h3>My Blood Requests</h3>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingRequests">
+                    <div class="empty-state">Loading blood requests...</div>
+                </div>
+
+                <!-- Data Table -->
+                <div id="requestsTableContainer" style="display: none; overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Blood Group</th>
+                                <th>Quantity</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                                <th>Requested Date</th>
+                            </tr>
+                        </thead>
+                        <tbody id="requestsTableBody">
+                            <!-- Loaded dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyRequestsState" style="display: none;">
+                    <div class="empty-state">No blood requests submitted yet.</div>
+                </div>
+            </div>
+
+            <!-- Blood Inventory Card -->
+            <div class="activity-card">
+                <div class="activity-card-header">
+                    <h3>Blood Inventory Overview</h3>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loadingInventory">
+                    <div class="empty-state">Loading blood inventory...</div>
+                </div>
+
+                <!-- Data Table -->
+                <div id="inventoryTableContainer" style="display: none; overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Blood Group</th>
+                                <th>Units Available</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryTableBody">
+                            <!-- Loaded dynamically via JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty State -->
+                <div id="emptyInventoryState" style="display: none;">
+                    <div class="empty-state">No blood inventory data available.</div>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Hospital Management Portal</p>
+    </footer>
+
+    <!-- Hospital JavaScript -->
+    <script src="../js/hospital.js"></script>
+
+</body>
+
+</html>

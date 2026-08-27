@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donor Dashboard - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/donor.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="donations.html">Donations</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Dashboard Body -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner">
+            <div>
+                <h1>Welcome, <span id="welcomeName">Donor</span>!</h1>
+                <p>Thank you for saving lives through voluntary blood donation.</p>
+            </div>
+            <div class="banner-badge">
+                Authenticated Donor
+            </div>
+        </section>
+
+        <!-- Summary Statistics Cards Grid -->
+        <section class="stats-grid">
+
+            <!-- Card 1: Blood Group -->
+            <div class="stat-card">
+                <div class="stat-icon">🩸</div>
+                <div class="stat-info">
+                    <p>Blood Group</p>
+                    <h3 id="statBloodGroup">Loading...</h3>
+                </div>
+            </div>
+
+            <!-- Card 2: Eligibility Status -->
+            <div class="stat-card">
+                <div class="stat-icon">📋</div>
+                <div class="stat-info">
+                    <p>Eligibility Status</p>
+                    <div id="statEligibility">
+                        <span class="badge badge-pending">Loading...</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Total Donations -->
+            <div class="stat-card">
+                <div class="stat-icon">❤️</div>
+                <div class="stat-info">
+                    <p>Total Donations</p>
+                    <h3 id="statTotalDonations">0</h3>
+                </div>
+            </div>
+
+            <!-- Card 4: Upcoming Appointment -->
+            <div class="stat-card">
+                <div class="stat-icon">📅</div>
+                <div class="stat-info">
+                    <p>Next Appointment</p>
+                    <h3 id="statUpcomingAppointment">None</h3>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Quick Actions Section -->
+        <section class="actions-section">
+            <h2 class="dashboard-section-title">⚡ Quick Actions</h2>
+            <div class="actions-grid">
+                <a href="profile.html" class="action-btn">
+                    <span class="action-icon">👤</span>
+                    <span>View Profile</span>
+                </a>
+                <a href="donations.html" class="action-btn">
+                    <span class="action-icon">🩸</span>
+                    <span>Donation History</span>
+                </a>
+                <a href="appointments.html" class="action-btn">
+                    <span class="action-icon">📅</span>
+                    <span>Book Appointment</span>
+                </a>
+                <a href="campaigns.html" class="action-btn">
+                    <span class="action-icon">📢</span>
+                    <span>View Campaigns</span>
+                </a>
+                <a href="notifications.html" class="action-btn">
+                    <span class="action-icon">🔔</span>
+                    <span>Notifications</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- Activity Grid Section (Recent Donations, Appointments & Notifications) -->
+        <section class="activity-grid">
+
+            <!-- Left Activity Column -->
+            <div style="display: flex; flex-direction: column; gap: 30px;">
+
+                <!-- Recent Donations Table Card -->
+                <div class="activity-card" id="donations">
+                    <div class="activity-card-header">
+                        <h3>Recent Donations</h3>
+                        <a href="donations.html">View All</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Group</th>
+                                <th>Units</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentDonationsBody">
+                            <tr>
+                                <td colspan="4" class="empty-state">Loading donation history...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Upcoming Appointments Card -->
+                <div class="activity-card" id="appointments">
+                    <div class="activity-card-header">
+                        <h3>Upcoming Appointments</h3>
+                        <a href="appointments.html">Book New</a>
+                    </div>
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Time</th>
+                                <th>Location</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentAppointmentsBody">
+                            <tr>
+                                <td colspan="4" class="empty-state">Loading appointments...</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+
+            <!-- Right Activity Column (Notifications) -->
+            <div>
+                <div class="activity-card" id="notifications">
+                    <div class="activity-card-header">
+                        <h3>Unread Notifications</h3>
+                        <a href="notifications.html">View All</a>
+                    </div>
+                    <ul class="notification-list" id="notificationsList">
+                        <div class="empty-state">Loading notifications...</div>
+                    </ul>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Donor Management Portal</p>
+    </footer>
+
+    <!-- Donor Dashboard JavaScript -->
+    <script src="../js/donor.js"></script>
+
+</body>
+
+</html>

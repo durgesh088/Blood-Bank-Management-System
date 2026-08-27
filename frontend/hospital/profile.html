@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Profile - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html" class="active">Profile</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <div class="profile-container">
+
+            <!-- Welcome / Page Banner -->
+            <section class="welcome-banner" style="margin-bottom: 30px;">
+                <div>
+                    <h1>Hospital Profile</h1>
+                    <p>Official institutional profile details and registration record.</p>
+                </div>
+                <div class="banner-badge">
+                    Hospital Profile
+                </div>
+            </section>
+
+            <!-- Loading Indicator -->
+            <div id="loadingState" class="profile-card">
+                <div class="empty-state">Loading profile information...</div>
+            </div>
+
+            <!-- Profile Read-Only Notice Banner -->
+            <div id="profileNoticeBanner" class="info-notice" style="display: none;">
+                ℹ️ <strong>Official Registration Profile:</strong> Hospital details are maintained as verified institutional records. Profile data is displayed in read-only mode.
+            </div>
+
+            <!-- READ-ONLY PROFILE VIEW CARD (GET /api/hospitals/profile) -->
+            <section id="profileCard" class="profile-card" style="display: none;">
+                <div class="profile-header-group">
+                    <div class="profile-avatar">🏥</div>
+                    <div class="profile-header-info">
+                        <h2 id="displayHospitalName">Hospital Name</h2>
+                        <p><span class="badge badge-normal">HOSPITAL ACCOUNT</span></p>
+                    </div>
+                </div>
+
+                <div class="profile-details-grid">
+                    <div class="detail-item">
+                        <label>License Number</label>
+                        <span id="displayLicenseNumber">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Contact Admin</label>
+                        <span id="displayFullName">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Contact Email</label>
+                        <span id="displayEmail">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Contact Phone</label>
+                        <span id="displayPhone">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Hospital Address</label>
+                        <span id="displayAddress">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>City / Location</label>
+                        <span id="displayCity">N/A</span>
+                    </div>
+                    <div class="detail-item">
+                        <label>Registration Date</label>
+                        <span id="displayCreatedAt">N/A</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- INITIAL PROFILE SETUP FORM CARD (POST /api/hospitals/profile) -->
+            <section id="profileFormCard" class="form-card" style="display: none;">
+                <div class="activity-card-header">
+                    <h3>🏥 Complete Initial Hospital Setup</h3>
+                </div>
+                <p style="margin-bottom: 20px; color: #666; font-size: 14px;">
+                    Please provide your official hospital registration details to activate hospital portal services.
+                </p>
+
+                <form id="createHospitalProfileForm">
+                    <div class="form-row">
+                        <div class="form-group-custom">
+                            <label for="hospital_name">Hospital Name *</label>
+                            <input type="text" id="hospital_name" name="hospital_name" placeholder="e.g. City General Hospital" required>
+                        </div>
+                        <div class="form-group-custom">
+                            <label for="license_number">License Number *</label>
+                            <input type="text" id="license_number" name="license_number" placeholder="e.g. HOSP-LIC-101" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group-custom">
+                            <label for="address">Hospital Address *</label>
+                            <input type="text" id="address" name="address" placeholder="e.g. 456 Hospital Road" required>
+                        </div>
+                        <div class="form-group-custom">
+                            <label for="city">City / Location *</label>
+                            <input type="text" id="city" name="city" placeholder="e.g. Calicut" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="submit-btn">Create Hospital Profile</button>
+
+                    <div id="formMessage" class="form-message"></div>
+                </form>
+            </section>
+
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Hospital Management Portal</p>
+    </footer>
+
+    <!-- Hospital Profile JavaScript -->
+    <script src="../js/hospital-profile.js"></script>
+
+</body>
+
+</html>

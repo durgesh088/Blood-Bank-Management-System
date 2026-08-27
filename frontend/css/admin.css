@@ -1,0 +1,101 @@
+/* =========================================================
+   BBMS ADMIN PORTAL STYLESHEET (admin.css)
+   Extends BBMS design language with an authoritative Admin theme.
+=========================================================== */
+
+/* Admin Navbar Styling Override */
+.navbar-admin {
+    background-color: #0f172a !important;
+    border-bottom: 2px solid #1e293b;
+}
+
+.navbar-admin .logo {
+    color: #38bdf8 !important;
+}
+
+.navbar-admin nav a {
+    color: #cbd5e1 !important;
+}
+
+.navbar-admin nav a:hover,
+.navbar-admin nav a.active {
+    color: #ffffff !important;
+    background-color: #1e293b !important;
+    border-radius: 6px;
+}
+
+/* Admin Welcome Banner */
+.welcome-banner-admin {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%) !important;
+    color: #ffffff;
+    padding: 35px 40px;
+    border-radius: 12px;
+    margin-bottom: 35px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    border-left: 5px solid #38bdf8;
+}
+
+.welcome-banner-admin h1 {
+    font-size: 32px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.welcome-banner-admin p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+.banner-badge-admin {
+    background-color: rgba(56, 189, 248, 0.15);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.3);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Admin Activity Cards & Grid */
+.admin-card {
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 28px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Status Badges */
+.badge-admin {
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+}
+
+.badge-scheduled { background: #e0f2fe; color: #0369a1; }
+.badge-completed { background: #dcfce7; color: #15803d; }
+.badge-cancelled { background: #fee2e2; color: #b91c1c; }
+.badge-pending { background: #fef3c7; color: #b45309; }
+.badge-approved { background: #d1fae5; color: #047857; }
+.badge-rejected { background: #ffe4e6; color: #be123c; }
+
+/* Filter Bar Styling */
+.admin-filter-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 20px;
+    background: #f8fafc;
+    padding: 16px 20px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+}

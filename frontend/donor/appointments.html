@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Appointments - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/donor.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="donations.html">Donations</a>
+            <a href="appointments.html" class="active">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Appointments</h1>
+                <p>Book new blood donation appointments and view your appointment schedule.</p>
+            </div>
+            <div class="banner-badge">
+                Appointment Management
+            </div>
+        </section>
+
+        <!-- BOOK NEW APPOINTMENT FORM CARD (POST /api/appointments) -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>📅 Book New Appointment</h3>
+            </div>
+
+            <form id="createAppointmentForm" style="margin-top: 10px;">
+                <div class="form-row">
+                    <!-- Appointment Date -->
+                    <div class="form-group-custom">
+                        <label for="appointment_date">Appointment Date *</label>
+                        <input type="date" id="appointment_date" name="appointment_date" required>
+                    </div>
+
+                    <!-- Appointment Time -->
+                    <div class="form-group-custom">
+                        <label for="appointment_time">Appointment Time *</label>
+                        <input type="time" id="appointment_time" name="appointment_time" value="10:00" required>
+                    </div>
+
+                    <!-- Location -->
+                    <div class="form-group-custom">
+                        <label for="location">Location *</label>
+                        <input type="text" id="location" name="location" placeholder="e.g. City Blood Bank Center, Calicut" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Book Appointment</button>
+
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- APPOINTMENT RECORDS CARD (GET /api/appointments/my) -->
+        <section class="activity-card" id="appointmentHistoryCard">
+            <div class="activity-card-header">
+                <h3>My Appointment Records</h3>
+            </div>
+
+            <!-- Loading Container -->
+            <div id="loadingContainer">
+                <div class="empty-state">Loading appointments...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <!-- Appointments Data Table -->
+            <div id="appointmentsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Appointment ID</th>
+                            <th>Date</th>
+                            <th>Time</th>
+                            <th>Location</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsTableBody">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No appointments found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Donor Management Portal</p>
+    </footer>
+
+    <!-- Donor Appointments JavaScript -->
+    <script src="../js/donor-appointments.js"></script>
+
+</body>
+
+</html>

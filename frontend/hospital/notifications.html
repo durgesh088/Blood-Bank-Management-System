@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hospital Notifications - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html" class="active">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- SECTION 1: NOTIFICATION HEADER / HERO BANNER -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Notifications</h1>
+                <p>Stay updated on blood requests, campaigns, appointments, and hospital activity.</p>
+            </div>
+            <div class="banner-badge">
+                Notification Center
+            </div>
+        </section>
+
+        <!-- SECTION 6: SEND NOTIFICATION FORM CARD (POST /api/notifications) -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>🔔 Send Notification to User / Donor</h3>
+            </div>
+
+            <form id="sendNotificationForm" style="margin-top: 10px;">
+                <div class="form-row">
+                    <!-- Target User ID -->
+                    <div class="form-group-custom">
+                        <label for="target_user_id">Target User ID *</label>
+                        <input type="number" id="target_user_id" name="target_user_id" min="1" placeholder="e.g. 3 (Donor User ID)" required>
+                    </div>
+                </div>
+
+                <!-- Notification Message -->
+                <div class="form-group-custom">
+                    <label for="message">Notification Message *</label>
+                    <textarea id="message" name="message" rows="3" placeholder="Type the notification message to send..." required></textarea>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Send Notification</button>
+
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- SECTION 2 & 3: MY NOTIFICATIONS & FILTERS CARD -->
+        <section class="activity-card" id="receivedNotificationsCard">
+            <div class="activity-card-header" style="flex-wrap: wrap; gap: 15px;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <h3>My Notifications</h3>
+                    <span id="unreadCountBadge" class="badge badge-urgent">0 Unread</span>
+                </div>
+
+                <!-- SECTION 2: NOTIFICATION FILTERS -->
+                <div class="filter-bar" style="margin-bottom: 0;">
+                    <button id="filterAllBtn" class="btn-filter active">All Notifications</button>
+                    <button id="filterUnreadBtn" class="btn-filter">Unread Only</button>
+                    <button id="markAllReadBtn" class="btn-filter" style="background: #e3f2fd; color: #1565c0; font-weight: 600;">Mark All as Read</button>
+                </div>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingContainer" style="margin-top: 15px;">
+                <div class="empty-state">Loading notifications...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none; margin-top: 15px;"></div>
+
+            <!-- Notifications List Container -->
+            <div id="notificationsListContainer" style="display: none; margin-top: 15px;">
+                <ul id="notificationsList" class="notification-list">
+                    <!-- Loaded dynamically via JavaScript -->
+                </ul>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none; margin-top: 15px;">
+                <div class="empty-state">No notifications found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Hospital Management Portal</p>
+    </footer>
+
+    <!-- Hospital Notifications JavaScript -->
+    <script src="../js/hospital-notifications.js"></script>
+
+</body>
+
+</html>

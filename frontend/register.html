@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register - BBMS</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+
+    <main class="auth-container">
+
+        <div class="auth-card">
+
+            <div class="auth-header">
+
+                <p class="section-label">
+                    JOIN BBMS
+                </p>
+
+                <h1>Create Account</h1>
+
+                <p>
+                    Create your BBMS account to get started.
+                </p>
+
+            </div>
+
+
+            <form id="registerForm">
+
+                <div class="form-group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="email">
+                        Email
+                    </label>
+
+                    <input type="email" id="email" name="email" placeholder="Enter your email" required>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="phone">
+                        Phone
+                    </label>
+
+                    <input type="tel" id="phone" name="phone" placeholder="Enter your phone number" required>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label for="password">
+                        Password
+                    </label>
+                    <input type="password" id="password" name="password" placeholder="Create a password" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="date_of_birth">
+                        Date of Birth *
+                    </label>
+                    <input type="date" id="date_of_birth" name="date_of_birth" required>
+                    <small id="dobNotice" style="display: block; margin-top: 6px; font-size: 12px; font-weight: 600;"></small>
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="role">
+                        Account Type
+                    </label>
+
+                    <select id="role" name="role" required>
+
+                        <option value="">
+                            Select account type
+                        </option>
+
+                        <option value="DONOR">
+                            Donor
+                        </option>
+
+                        <option value="HOSPITAL">
+                            Hospital
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit" class="btn btn-primary auth-button">
+
+                    Create Account
+
+                </button>
+
+
+                <div id="registerMessage" class="form-message"></div>
+
+            </form>
+
+
+            <p class="auth-footer">
+
+                Already have an account?
+
+                <a href="login.html">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <script src="js/auth.js"></script>
+
+</body>
+
+</html>

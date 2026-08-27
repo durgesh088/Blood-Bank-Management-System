@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/donor.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="donations.html">Donations</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html" class="active">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 35px;">
+            <div>
+                <h1>Blood Donation Campaigns</h1>
+                <p>Explore community blood collection drives organized by partner hospitals and register to participate.</p>
+            </div>
+            <div class="banner-badge">
+                Community Campaigns
+            </div>
+        </section>
+
+        <!-- Loading Indicator -->
+        <div id="loadingContainer" class="activity-card" style="margin-bottom: 30px;">
+            <div class="empty-state">Loading available campaigns...</div>
+        </div>
+
+        <!-- Error Notice Container -->
+        <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+        <!-- Campaigns Grid Container (GET /api/campaigns) -->
+        <section id="campaignsGrid" class="campaigns-grid" style="display: none;">
+            <!-- Loaded dynamically via JavaScript -->
+        </section>
+
+        <!-- Empty State Container -->
+        <div id="emptyStateContainer" class="activity-card" style="display: none;">
+            <div class="empty-state">No blood donation campaigns available at this time.</div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Donor Management Portal</p>
+    </footer>
+
+    <!-- Donor Campaigns JavaScript -->
+    <script src="../js/campaigns.js"></script>
+
+</body>
+
+</html>

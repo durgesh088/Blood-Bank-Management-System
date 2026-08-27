@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar navbar-admin">
+        <div class="logo">
+            BBMS System Admin
+        </div>
+
+        <nav>
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="admin-management.html">Admin Management</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner-admin">
+            <div>
+                <h1>Admin Command Center</h1>
+                <p>System-wide overview for <span id="adminWelcomeName">System Administrator</span></p>
+            </div>
+            <div class="banner-badge-admin">
+                System Administrator
+            </div>
+        </section>
+
+        <!-- Summary Stat Cards -->
+        <section class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon">🩸</div>
+                <div>
+                    <h3 id="totalRequestsVal">0</h3>
+                    <p>Total Blood Requests</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #fef3c7; color: #b45309;">⏳</div>
+                <div>
+                    <h3 id="pendingRequestsVal">0</h3>
+                    <p>Pending Requests</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #dcfce7; color: #15803d;">📦</div>
+                <div>
+                    <h3 id="totalInventoryVal">0 Units</h3>
+                    <p>Total Blood Inventory</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #e0f2fe; color: #0369a1;">📅</div>
+                <div>
+                    <h3 id="totalAppointmentsVal">0</h3>
+                    <p>Total Appointments</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #f3e8ff; color: #7e22ce;">📢</div>
+                <div>
+                    <h3 id="upcomingCampaignsVal">0</h3>
+                    <p>Upcoming Campaigns</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon" style="background: #ffe4e6; color: #be123c;">🔔</div>
+                <div>
+                    <h3 id="unreadNotificationsVal">0</h3>
+                    <p>Unread Notifications</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Recent Activity Overview Tables -->
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 30px;">
+            <!-- Recent Blood Requests Card -->
+            <section class="activity-card">
+                <div class="activity-card-header">
+                    <h3>Recent System Blood Requests</h3>
+                    <a href="blood-requests.html" class="btn-filter" style="font-size: 12px;">View All</a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Request ID</th>
+                                <th>Hospital</th>
+                                <th>Group</th>
+                                <th>Units</th>
+                                <th>Urgency</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentRequestsBody">
+                            <tr><td colspan="6" class="empty-state">Loading recent requests...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Blood Stock Summary Card -->
+            <section class="activity-card">
+                <div class="activity-card-header">
+                    <h3>Real-Time Inventory Summary</h3>
+                    <a href="inventory.html" class="btn-filter" style="font-size: 12px;">Manage Inventory</a>
+                </div>
+                <div style="overflow-x: auto;">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Blood Group</th>
+                                <th>Available Stock</th>
+                                <th>Last Updated</th>
+                            </tr>
+                        </thead>
+                        <tbody id="inventoryOverviewBody">
+                            <tr><td colspan="3" class="empty-state">Loading inventory summary...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>System Administration Portal</p>
+    </footer>
+
+    <!-- Admin Dashboard JavaScript -->
+    <script src="../js/admin-dashboard.js"></script>
+
+</body>
+
+</html>

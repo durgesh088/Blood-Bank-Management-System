@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Management - Admin BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar navbar-admin">
+        <div class="logo">
+            BBMS System Admin
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="admin-management.html" class="active">Admin Management</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner-admin">
+            <div>
+                <h1>Admin User Management</h1>
+                <p>Appoint system administrators and review existing administrative privileges.</p>
+            </div>
+            <div class="banner-badge-admin">
+                User Management
+            </div>
+        </section>
+
+        <!-- CREATE NEW ADMIN FORM CARD -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>👑 Create New Administrator Account</h3>
+            </div>
+
+            <form id="createAdminForm" style="margin-top: 10px;">
+                <div class="form-row">
+                    <!-- Full Name -->
+                    <div class="form-group-custom">
+                        <label for="full_name">Full Name *</label>
+                        <input type="text" id="full_name" name="full_name" placeholder="e.g. Sarah Jenkins" required>
+                    </div>
+
+                    <!-- Email -->
+                    <div class="form-group-custom">
+                        <label for="email">Email Address *</label>
+                        <input type="email" id="email" name="email" placeholder="e.g. sarah.admin@bbms.com" required>
+                    </div>
+
+                    <!-- Phone -->
+                    <div class="form-group-custom">
+                        <label for="phone">Phone Number (Optional)</label>
+                        <input type="tel" id="phone" name="phone" placeholder="e.g. 9000000010">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <!-- Password -->
+                    <div class="form-group-custom">
+                        <label for="password">Password *</label>
+                        <input type="password" id="password" name="password" placeholder="Min. 6 characters" required>
+                    </div>
+
+                    <!-- Confirm Password -->
+                    <div class="form-group-custom">
+                        <label for="confirm_password">Confirm Password *</label>
+                        <input type="password" id="confirm_password" name="confirm_password" placeholder="Re-enter password" required>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Create Admin Account</button>
+
+                <div id="createAdminMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- ADMIN USERS LIST CARD -->
+        <section class="activity-card" id="adminUsersCard">
+            <div class="activity-card-header" style="display: flex; justify-content: space-between; align-items: center;">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                    <h3>System User Accounts Roster</h3>
+                    <select id="roleFilter" class="form-select-sm" style="padding: 4px 8px; border-radius: 4px; font-size: 12px;">
+                        <option value="ALL">All Roles</option>
+                        <option value="ADMIN">Admins Only</option>
+                        <option value="DONOR">Donors Only</option>
+                        <option value="HOSPITAL">Hospitals Only</option>
+                    </select>
+                </div>
+                <span id="totalAdminBadge" class="badge-admin badge-scheduled">Loading...</span>
+            </div>
+
+            <div id="loadingContainer">
+                <div class="empty-state">Loading user accounts...</div>
+            </div>
+
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <div id="adminTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>Full Name</th>
+                            <th>Email Address</th>
+                            <th>Role</th>
+                            <th>Account Created Date</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No administrator accounts found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>System Administration Portal</p>
+    </footer>
+
+    <!-- Admin Management JavaScript -->
+    <script src="../js/admin-management.js"></script>
+
+</body>
+
+</html>

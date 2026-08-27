@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campaigns - Admin BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar navbar-admin">
+        <div class="logo">
+            BBMS System Admin
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="blood-requests.html">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html" class="active">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <a href="admin-management.html">Admin Management</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome Banner -->
+        <section class="welcome-banner-admin">
+            <div>
+                <h1>System Campaigns</h1>
+                <p>Review community blood collection campaigns, view donor rosters, and update campaign statuses.</p>
+            </div>
+            <div class="banner-badge-admin">
+                Community Campaigns
+            </div>
+        </section>
+
+        <!-- CAMPAIGN DETAILS VIEW CARD -->
+        <section id="detailsCard" class="activity-card" style="display: none; margin-bottom: 35px; border-left: 5px solid #1e293b;">
+            <div class="activity-card-header">
+                <h3>🔍 Campaign Details Overview</h3>
+                <button onclick="document.getElementById('detailsCard').style.display='none'" class="btn-filter" style="font-size: 12px;">Close</button>
+            </div>
+            <div id="detailsContent">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- CAMPAIGN PARTICIPANTS VIEW CARD -->
+        <section id="participantsCard" class="activity-card" style="display: none; margin-bottom: 35px; border-left: 5px solid #0369a1;">
+            <div class="activity-card-header">
+                <h3>👥 Registered Campaign Participants</h3>
+                <button onclick="document.getElementById('participantsCard').style.display='none'" class="btn-filter" style="font-size: 12px;">Close</button>
+            </div>
+            <div id="participantsContent">
+                <!-- Loaded dynamically -->
+            </div>
+        </section>
+
+        <!-- CAMPAIGNS LIST CARD -->
+        <section class="activity-card" id="campaignsListCard">
+            <div class="activity-card-header">
+                <h3>System Campaigns Roster</h3>
+                <span id="totalCampaignsBadge" class="badge-admin badge-scheduled">Loading...</span>
+            </div>
+
+            <div id="loadingContainer">
+                <div class="empty-state">Loading campaigns...</div>
+            </div>
+
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <div id="campaignsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Campaign ID</th>
+                            <th>Campaign Title</th>
+                            <th>Date</th>
+                            <th>Location</th>
+                            <th>Registered Donors</th>
+                            <th>Status Action</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="campaignsTableBody">
+                        <!-- Loaded dynamically -->
+                    </tbody>
+                </table>
+            </div>
+
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No campaigns found in the system.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>System Administration Portal</p>
+    </footer>
+
+    <!-- Admin Campaigns JavaScript -->
+    <script src="../js/admin-campaigns.js"></script>
+
+</body>
+
+</html>

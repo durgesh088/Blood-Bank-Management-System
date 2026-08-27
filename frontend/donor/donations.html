@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donation History - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/donor.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="donations.html" class="active">Donations</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Donation History</h1>
+                <p>View your verified blood donation records.</p>
+            </div>
+            <div class="banner-badge">
+                Donation History
+            </div>
+        </section>
+
+        <!-- DONATION HISTORY RECORDS CARD (GET /api/donations/my) -->
+        <section class="activity-card" id="donationHistoryCard">
+            <div class="activity-card-header">
+                <h3>My Donation Records</h3>
+            </div>
+
+            <!-- Loading Container -->
+            <div id="loadingContainer">
+                <div class="empty-state">Loading donation history...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <!-- Donations Data Table -->
+            <div id="donationsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Donation ID</th>
+                            <th>Blood Group</th>
+                            <th>Quantity</th>
+                            <th>Donation Date</th>
+                            <th>Status</th>
+                            <th>Recorded On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="donationsTableBody">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No donation records found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Donor Management Portal</p>
+    </footer>
+
+    <!-- Donor Donations JavaScript -->
+    <script src="../js/donor-donations.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blood Requests - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/hospital.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="blood-requests.html" class="active">Blood Requests</a>
+            <a href="inventory.html">Inventory</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Blood Requests</h1>
+                <p>Submit emergency or routine hospital blood requests and track their status.</p>
+            </div>
+            <div class="banner-badge">
+                Hospital Request Portal
+            </div>
+        </section>
+
+        <!-- SUBMIT NEW BLOOD REQUEST FORM CARD (POST /api/blood-requests) -->
+        <section class="activity-card" style="margin-bottom: 35px;">
+            <div class="activity-card-header">
+                <h3>🩸 Submit New Blood Request</h3>
+            </div>
+
+            <form id="createBloodRequestForm" style="margin-top: 10px;">
+                <div class="form-row">
+                    <!-- Blood Group -->
+                    <div class="form-group-custom">
+                        <label for="blood_group">Blood Group *</label>
+                        <select id="blood_group" name="blood_group" required>
+                            <option value="">Select Blood Group</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+
+                    <!-- Quantity Requested (Units) -->
+                    <div class="form-group-custom">
+                        <label for="quantity_requested">Quantity Requested (Units) *</label>
+                        <input type="number" id="quantity_requested" name="quantity_requested" min="1" value="1" required>
+                    </div>
+
+                    <!-- Urgency -->
+                    <div class="form-group-custom">
+                        <label for="urgency">Urgency Level *</label>
+                        <select id="urgency" name="urgency" required>
+                            <option value="NORMAL">NORMAL</option>
+                            <option value="URGENT">URGENT</option>
+                            <option value="EMERGENCY">EMERGENCY</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="submit-btn">Submit Blood Request</button>
+
+                <div id="formMessage" class="form-message"></div>
+            </form>
+        </section>
+
+        <!-- MY BLOOD REQUESTS HISTORY CARD (GET /api/blood-requests) -->
+        <section class="activity-card" id="requestHistoryCard">
+            <div class="activity-card-header">
+                <h3>My Blood Requests</h3>
+                <span id="totalRequestsBadge" class="badge badge-normal">0 Total Requests</span>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingContainer">
+                <div class="empty-state">Loading blood requests...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <!-- Data Table -->
+            <div id="requestsTableContainer" style="display: none; overflow-x: auto;">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Request ID</th>
+                            <th>Blood Group</th>
+                            <th>Quantity Requested</th>
+                            <th>Urgency Level</th>
+                            <th>Status</th>
+                            <th>Requested Date</th>
+                        </tr>
+                    </thead>
+                    <tbody id="requestsTableBody">
+                        <!-- Loaded dynamically via JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No blood requests found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Hospital Management Portal</p>
+    </footer>
+
+    <!-- Hospital Blood Requests JavaScript -->
+    <script src="../js/hospital-blood-requests.js"></script>
+
+</body>
+
+</html>

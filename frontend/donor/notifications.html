@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifications - BBMS</title>
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="../css/global.css">
+    <link rel="stylesheet" href="../css/donor.css">
+</head>
+
+<body>
+
+    <!-- Header / Navigation Bar -->
+    <header class="navbar">
+        <div class="logo">
+            BBMS
+        </div>
+
+        <nav>
+            <a href="dashboard.html">Dashboard</a>
+            <a href="profile.html">Profile</a>
+            <a href="donations.html">Donations</a>
+            <a href="appointments.html">Appointments</a>
+            <a href="campaigns.html">Campaigns</a>
+            <a href="notifications.html" class="active">Notifications</a>
+            <button id="logoutBtn" class="nav-logout">Logout</button>
+        </nav>
+    </header>
+
+    <!-- Main Body Container -->
+    <main class="dashboard-container">
+
+        <!-- Welcome / Page Banner -->
+        <section class="welcome-banner" style="margin-bottom: 30px;">
+            <div>
+                <h1>Notifications</h1>
+                <p>Stay updated on your blood donation appointments, requests, and activity alerts.</p>
+            </div>
+            <div class="banner-badge">
+                Notification Center
+            </div>
+        </section>
+
+        <!-- Filter & Action Bar -->
+        <div class="filter-bar">
+            <div>
+                <button id="filterAllBtn" class="btn-filter active">All Notifications</button>
+                <button id="filterUnreadBtn" class="btn-filter">Unread Only</button>
+            </div>
+            <div>
+                <button id="markAllReadBtn" class="submit-btn" style="padding: 8px 16px; font-size: 13px;">Mark All as Read</button>
+            </div>
+        </div>
+
+        <!-- NOTIFICATIONS CARD -->
+        <section class="activity-card">
+            <div class="activity-card-header">
+                <h3>My Notifications</h3>
+                <span id="unreadCountBadge" class="badge badge-pending">0 Unread</span>
+            </div>
+
+            <!-- Loading Indicator -->
+            <div id="loadingContainer">
+                <div class="empty-state">Loading notifications...</div>
+            </div>
+
+            <!-- Error Notice Container -->
+            <div id="errorNoticeContainer" class="warning-notice" style="display: none;"></div>
+
+            <!-- Notifications List Container -->
+            <div id="notificationsListContainer" style="display: none;">
+                <ul id="notificationsList" class="notification-list">
+                    <!-- Loaded dynamically via JavaScript -->
+                </ul>
+            </div>
+
+            <!-- Empty State Container -->
+            <div id="emptyStateContainer" style="display: none;">
+                <div class="empty-state">No notifications found.</div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2026 BBMS - Blood Bank Management System</p>
+        <p>Donor Management Portal</p>
+    </footer>
+
+    <!-- Donor Notifications JavaScript -->
+    <script src="../js/notifications.js"></script>
+
+</body>
+
+</html>

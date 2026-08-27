@@ -1,0 +1,1 @@
+console.log("BBMS frontend loaded successfully");

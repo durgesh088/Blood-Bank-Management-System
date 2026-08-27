@@ -1,0 +1,184 @@
+/* ==============================
+   AUTH PAGE
+================================ */
+
+.auth-container {
+    min-height: calc(100vh - 70px);
+
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    padding: 60px 20px;
+
+    background-color: #fff5f5;
+}
+
+
+.auth-card {
+    width: 100%;
+    max-width: 480px;
+
+    padding: 40px;
+
+    background-color: white;
+
+    border: 1px solid #eeeeee;
+
+    border-radius: 10px;
+
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+
+.auth-header {
+    margin-bottom: 30px;
+
+    text-align: center;
+}
+
+
+.auth-header h1 {
+    margin-bottom: 10px;
+
+    font-size: 32px;
+}
+
+
+.auth-header p:last-child {
+    color: #666666;
+}
+
+
+/* ==============================
+   FORM
+================================ */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+
+.form-group label {
+    display: block;
+
+    margin-bottom: 7px;
+
+    font-weight: bold;
+
+    font-size: 14px;
+}
+
+
+.form-group input,
+.form-group select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    border: 1px solid #cccccc;
+
+    border-radius: 5px;
+
+    font-size: 15px;
+
+    outline: none;
+
+    transition: border-color 0.3s, box-shadow 0.3s;
+}
+
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: #c62828;
+
+    box-shadow: 0 0 0 2px rgba(198, 40, 40, 0.1);
+}
+
+
+.auth-button {
+    width: 100%;
+
+    border: none;
+
+    cursor: pointer;
+
+    font-size: 15px;
+}
+
+
+.auth-button:disabled {
+    background-color: #e0e0e0;
+    color: #9e9e9e;
+    cursor: not-allowed;
+}
+
+
+.form-message {
+    margin-top: 15px;
+
+    text-align: center;
+
+    font-size: 14px;
+
+    min-height: 20px;
+
+    transition: all 0.3s ease;
+}
+
+.form-message.success {
+    color: #2e7d32;
+    background-color: #e8f5e9;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #c8e6c9;
+}
+
+.form-message.error {
+    color: #c62828;
+    background-color: #ffebee;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #ffcdd2;
+}
+
+.form-message.info {
+    color: #0288d1;
+    background-color: #e1f5fe;
+    padding: 10px;
+    border-radius: 5px;
+    border: 1px solid #b3e5fc;
+}
+
+
+.auth-footer {
+    margin-top: 25px;
+
+    text-align: center;
+
+    color: #666666;
+
+    font-size: 14px;
+}
+
+
+.auth-footer a {
+    color: #c62828;
+
+    font-weight: bold;
+}
+
+
+/* ==============================
+   MOBILE
+================================ */
+
+@media (max-width: 600px) {
+
+    .auth-card {
+        padding: 25px;
+    }
+
+}

@@ -89,3 +89,29 @@ The current implementation includes functional Donor, Hospital, and Admin portal
 ## Author
 
 Durgesh Kumar
+
+## Screenshots
+
+### Hero Page
+![Hero Page](screenshots/hero%20page.png)
+
+### User Dashboard
+![User Dashboard](screenshots/user%20dash.png)
+
+### User Appointments
+![User Appointments](screenshots/user%20appointments.png)
+
+### Hospital Dashboard
+![Hospital Dashboard](screenshots/hospital%20dash.png)
+
+### Blood Inventory
+![Blood Inventory](screenshots/inventory.png)
+
+### Hospital Campaign Management
+![Hospital Campaign Management](screenshots/hospital%20camp.png)
+
+### Admin Dashboard
+![Admin Dashboard](screenshots/admin%20dash.png)
+
+### Admin Management
+![Admin Management](screenshots/admin%20management.png)
